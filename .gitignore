@@ -427,3 +427,43 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# ============================
+# Flutter / Dart
+# ============================
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+pubspec_overrides.yaml
+
+# Android
+android/.gradle/
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+
+# iOS
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Pods/
+ios/.symlinks/
+
+# IDE (Android Studio / IntelliJ)
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Excepción: si el equipo quiere compartir configuración de VS Code
+# .vscode/ ya está cubierto arriba en la sección VS
+
+# Symbols
+app.*.symbols
+
+# Exclude Flutter SDK si por error queda dentro del repo
+flutter/
+flutter_sdk/
