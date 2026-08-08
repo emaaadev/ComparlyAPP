@@ -8,6 +8,9 @@ class Producto {
   final double precio;
   final String condicion; 
   final String vendedorUsername;
+  final String espacio;
+  final String color;
+  final String telefonoVendedor;
 
   Producto({
     this.id,
@@ -19,6 +22,9 @@ class Producto {
     required this.precio,
     required this.condicion,
     required this.vendedorUsername,
+    required this.espacio,
+    required this.color,
+    required this.telefonoVendedor,
   });
 
   static String condicionTexto(String condicion) {
@@ -45,6 +51,9 @@ class Producto {
       'precio': precio,
       'condicion': condicion,
       'vendedorUsername': vendedorUsername,
+      'espacio': espacio,
+      'color': color,
+      'telefonoVendedor': telefonoVendedor,
     };
   }
 
@@ -59,6 +68,9 @@ class Producto {
       precio: (map['precio'] as num).toDouble(),
       condicion: map['condicion'] as String,
       vendedorUsername: map['vendedorUsername'] as String,
+      espacio: map['espacio'] as String? ?? 'Desconocido', // Valor por defecto si la BD antigua no lo tiene
+      color: map['color'] as String? ?? 'Desconocido',
+      telefonoVendedor: map['telefonoVendedor'] as String? ?? 'No disponible',
     );
   }
 }
