@@ -4,7 +4,10 @@ import 'theme/app_theme.dart';
 import 'theme/theme_provider.dart';
 import 'views/login_view.dart';
 
-void main() {
+void main() async {
+
+  WidgetsFlutterBinding.ensureInitialized();
+
   runApp(const ComparlyApp());
 }
 

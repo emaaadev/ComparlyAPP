@@ -26,6 +26,11 @@ class _ProductFormViewState extends State<ProductFormView> {
   late final TextEditingController _direccionCtrl;
   late final TextEditingController _precioCtrl;
 
+  // Nuevos controladores
+  late final TextEditingController _espacioCtrl;
+  late final TextEditingController _colorCtrl;
+  late final TextEditingController _telefonoVendedorCtrl;
+
   String _tipo = 'Telefono';
   String _condicion = 'A';
   bool _guardando = false;
@@ -41,6 +46,10 @@ class _ProductFormViewState extends State<ProductFormView> {
     _tiendaCtrl = TextEditingController(text: p?.tienda ?? '');
     _direccionCtrl = TextEditingController(text: p?.direccion ?? '');
     _precioCtrl = TextEditingController(text: p?.precio.toString() ?? '');
+    // Inicializar nuevos campos
+    _espacioCtrl = TextEditingController(text: p?.espacio ?? '');
+    _colorCtrl = TextEditingController(text: p?.color ?? '');
+    _telefonoVendedorCtrl = TextEditingController(text: p?.telefonoVendedor ?? '');
     _tipo = p?.tipo ?? 'Telefono';
     _condicion = p?.condicion ?? 'A';
   }
@@ -59,6 +68,9 @@ class _ProductFormViewState extends State<ProductFormView> {
       precio: double.parse(_precioCtrl.text.trim()),
       condicion: _condicion,
       vendedorUsername: widget.vendedorUsername,
+      espacio: _espacioCtrl.text.trim(),
+      color: _colorCtrl.text.trim(),
+      telefonoVendedor: _telefonoVendedorCtrl.text.trim(),
     );
 
     if (_esEdicion) {
@@ -100,6 +112,35 @@ class _ProductFormViewState extends State<ProductFormView> {
                 onChanged: (v) => setState(() => _tipo = v!),
               ),
               const SizedBox(height: 12),
+              // Nuevos campos en el formulario
+              Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      controller: _espacioCtrl,
+                      decoration: const InputDecoration(labelText: 'Espacio (ej. 128GB)'),
+                      validator: (v) => (v == null || v.trim().isEmpty) ? 'Requerido' : null,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextFormField(
+                      controller: _colorCtrl,
+                      decoration: const InputDecoration(labelText: 'Color'),
+                      validator: (v) => (v == null || v.trim().isEmpty) ? 'Requerido' : null,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _telefonoVendedorCtrl,
+                keyboardType: TextInputType.phone,
+                decoration: const InputDecoration(labelText: 'Teléfono de contacto'),
+                validator: (v) => (v == null || v.trim().isEmpty) ? 'Requerido' : null,
+              ),
+              const SizedBox(height: 12),
+              // Fin nuevos campos
               TextFormField(
                 controller: _imagenCtrl,
                 decoration: const InputDecoration(
