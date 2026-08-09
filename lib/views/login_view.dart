@@ -69,53 +69,59 @@ class _LoginViewState extends State<LoginView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('ComparlyApp')),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'Iniciar sesión',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 24),
-                TextFormField(
-                  controller: _usernameCtrl,
-                  decoration: const InputDecoration(labelText: 'Username'),
-                  validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Ingresa tu username' : null,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _passwordCtrl,
-                  obscureText: true,
-                  decoration: const InputDecoration(labelText: 'Contraseña'),
-                  validator: (v) =>
-                  (v == null || v.isEmpty) ? 'Ingresa tu contraseña' : null,
-                ),
-                const SizedBox(height: 24),
-                _cargando
-                    ? const CircularProgressIndicator()
-                    : ElevatedButton(
-                  onPressed: _login,
-                  child: const Text('Log in'),
-                ),
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const RegisterView()),
-                    );
-                  },
-                  child: const Text('¿No tienes cuenta? Regístrate'),
-                ),
-              ],
-            ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.only(top: 40, left: 24, right: 24, bottom: 24),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                'assets/images/logo.png',
+                height: 180,
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Iniciar sesión',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 24),
+              TextFormField(
+                controller: _usernameCtrl,
+                decoration: const InputDecoration(labelText: 'Username'),
+                validator: (v) =>
+                (v == null || v.trim().isEmpty) ? 'Ingresa tu username' : null,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _passwordCtrl,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'Contraseña'),
+                validator: (v) =>
+                (v == null || v.isEmpty) ? 'Ingresa tu contraseña' : null,
+              ),
+              const SizedBox(height: 24),
+              _cargando
+                  ? const CircularProgressIndicator()
+                  : ElevatedButton(
+                onPressed: _login,
+                child: const Text('Log in'),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const RegisterView()),
+                  );
+                },
+                child: const Text('¿No tienes cuenta? Regístrate'),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+
+
+
 }
