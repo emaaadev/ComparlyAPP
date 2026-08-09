@@ -22,52 +22,67 @@ class DBHelper {
 
     return openDatabase(
       path,
-      version: 1,
+      version: 2, // <-- subimos de 1 a 2
       onCreate: (db, version) async {
-        await db.execute('''
-          CREATE TABLE usuarios(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE,
-            password TEXT,
-            nombreCompleto TEXT,
-            correo TEXT,
-            celular TEXT,
-            rol TEXT,
-            direccion TEXT,
-            zona TEXT
-          )
-        ''');
-
-        // Tabla de productos con TODAS las columnas requeridas
-        await db.execute('''
-          CREATE TABLE productos(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nombre TEXT,
-            tipo TEXT,
-            imagenUrl TEXT,
-            tienda TEXT,
-            direccion TEXT,
-            precio REAL,
-            condicion TEXT,
-            vendedorUsername TEXT,
-            espacio TEXT,
-            color TEXT,
-            telefonoVendedor TEXT
-          )
-        ''');
-
-        await db.execute('''
-          CREATE TABLE deseos(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT,
-            productoId INTEGER,
-            UNIQUE(username, productoId)
-          )
-        ''');
-
+        await _crearTablas(db);
         await _seedProductosDefaultSQL(db);
       },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await _crearTablaProductos(db);
+          await _crearTablaDeseos(db);
+          await _seedProductosDefaultSQL(db);
+        }
+      },
     );
+  }
+
+  Future<void> _crearTablas(Database db) async {
+    await db.execute('''
+      CREATE TABLE usuarios(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE,
+        password TEXT,
+        nombreCompleto TEXT,
+        correo TEXT,
+        celular TEXT,
+        rol TEXT,
+        direccion TEXT,
+        zona TEXT
+      )
+    ''');
+    await _crearTablaProductos(db);
+    await _crearTablaDeseos(db);
+  }
+
+  Future<void> _crearTablaProductos(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS productos(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nombre TEXT,
+        tipo TEXT,
+        imagenUrl TEXT,
+        tienda TEXT,
+        direccion TEXT,
+        precio REAL,
+        condicion TEXT,
+        vendedorUsername TEXT,
+        espacio TEXT,
+        color TEXT,
+        telefonoVendedor TEXT
+      )
+    ''');
+  }
+
+  Future<void> _crearTablaDeseos(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS deseos(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT,
+        productoId INTEGER,
+        UNIQUE(username, productoId)
+      )
+    ''');
   }
 
   List<Map<String, dynamic>> _productosDefault() {
@@ -110,6 +125,58 @@ class DBHelper {
         'espacio': '64 GB',
         'color': 'Azul',
         'telefonoVendedor': '809-555-9012',
+      },
+      {
+        'nombre': 'Samsung Galaxy S23',
+        'tipo': 'Telefono',
+        'imagenUrl': 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500',
+        'tienda': 'MobilePlus',
+        'direccion': 'Av. Abraham Lincoln, Santo Domingo',
+        'precio': 28000.0,
+        'condicion': 'A',
+        'vendedorUsername': 'sistema',
+        'espacio': '256 GB',
+        'color': 'Negro',
+        'telefonoVendedor': '809-555-3344',
+      },
+      {
+        'nombre': 'Dell XPS 13',
+        'tipo': 'Laptop',
+        'imagenUrl': 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500',
+        'tienda': 'ComputStore',
+        'direccion': 'Av. 27 de Febrero, Santo Domingo',
+        'precio': 48000.0,
+        'condicion': 'B',
+        'vendedorUsername': 'sistema',
+        'espacio': '512 GB SSD',
+        'color': 'Plateado',
+        'telefonoVendedor': '809-555-6655',
+      },
+      {
+        'nombre': 'Samsung Galaxy Tab S8',
+        'tipo': 'Tablet',
+        'imagenUrl': 'https://images.unsplash.com/photo-1623126908029-58cb08a2b272?w=500',
+        'tienda': 'TechStore RD',
+        'direccion': 'Plaza Central, Santiago',
+        'precio': 24000.0,
+        'condicion': 'A',
+        'vendedorUsername': 'sistema',
+        'espacio': '128 GB',
+        'color': 'Gris',
+        'telefonoVendedor': '809-555-7788',
+      },
+      {
+        'nombre': 'iPhone 13',
+        'tipo': 'Telefono',
+        'imagenUrl': 'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=500',
+        'tienda': 'MobileWorld',
+        'direccion': 'Av. Winston Churchill, Santo Domingo',
+        'precio': 24000.0,
+        'condicion': 'C',
+        'vendedorUsername': 'sistema',
+        'espacio': '128 GB',
+        'color': 'Azul',
+        'telefonoVendedor': '809-555-9911',
       },
     ];
   }
